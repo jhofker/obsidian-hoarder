@@ -40,6 +40,11 @@ export function sanitizeFileName(title: string, createdAt: string | Date): strin
   return `${dateStr}-${sanitizedTitle}`;
 }
 
+/** Normalizes a note path for the takenPaths set used by resolveBookmarkFilePath. */
+export function toTakenPathKey(path: string): string {
+  return path.toLowerCase();
+}
+
 /**
  * Picks the note path for a bookmark.
  *
@@ -51,13 +56,17 @@ export function sanitizeFileName(title: string, createdAt: string | Date): strin
  * @param baseName - The name from sanitizeFileName, without extension
  * @param bookmarkId - The bookmark's id
  * @param localBookmarkFiles - Map of bookmark id to note path, for notes already in the vault
+ * @param takenPaths - Lowercased paths of notes already claimed (see toTakenPathKey). The caller
+ *   builds this once and adds to it as notes are created, so each call is O(1). Lowercased because
+ *   macOS and Windows vaults are case-insensitive.
  * @returns The vault path of the note, with .md extension
  */
 export function resolveBookmarkFilePath(
   folderPath: string,
   baseName: string,
   bookmarkId: string,
-  localBookmarkFiles: Map<string, string>
+  localBookmarkFiles: Map<string, string>,
+  takenPaths: Set<string>
 ): string {
   const existing = localBookmarkFiles.get(bookmarkId);
   if (existing) {
@@ -65,8 +74,7 @@ export function resolveBookmarkFilePath(
   }
 
   const path = `${folderPath}/${baseName}.md`;
-  const takenPaths = new Set(localBookmarkFiles.values());
-  if (!takenPaths.has(path)) {
+  if (!takenPaths.has(toTakenPathKey(path))) {
     return path;
   }
 

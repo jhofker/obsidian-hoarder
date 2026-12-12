@@ -1,4 +1,4 @@
-import { resolveBookmarkFilePath, sanitizeFileName } from "./filename-utils";
+import { resolveBookmarkFilePath, sanitizeFileName, toTakenPathKey } from "./filename-utils";
 
 describe("sanitizeFileName", () => {
   const testDate = "2024-01-15T10:30:00.000Z";
@@ -234,32 +234,43 @@ describe("sanitizeFileName", () => {
 describe("resolveBookmarkFilePath", () => {
   const folder = "Bookmarks";
   const base = "2024-01-15-Instagram";
+  const takenFrom = (local: Map<string, string>) =>
+    new Set(Array.from(local.values(), toTakenPathKey));
 
   it("uses the title-based name when it is free", () => {
-    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", new Map())).toBe(
+    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", new Map(), new Set())).toBe(
       "Bookmarks/2024-01-15-Instagram.md"
     );
   });
 
   it("reuses the note that already holds this bookmark", () => {
     const local = new Map([["abc123xyz789", "Bookmarks/2024-01-10-Old-Title.md"]]);
-    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", local)).toBe(
+    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", local, takenFrom(local))).toBe(
       "Bookmarks/2024-01-10-Old-Title.md"
     );
   });
 
   it("adds the end of the id when another bookmark owns the name", () => {
     const local = new Map([["first-bookmark", "Bookmarks/2024-01-15-Instagram.md"]]);
-    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", local)).toBe(
+    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", local, takenFrom(local))).toBe(
+      "Bookmarks/2024-01-15-Instagram-xyz789.md"
+    );
+  });
+
+  it("treats names that differ only by case as taken", () => {
+    const local = new Map([["first-bookmark", "Bookmarks/2024-01-15-instagram.md"]]);
+    expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", local, takenFrom(local))).toBe(
       "Bookmarks/2024-01-15-Instagram-xyz789.md"
     );
   });
 
   it("gives each same-titled bookmark its own note within one sync", () => {
     const local = new Map<string, string>();
+    const taken = new Set<string>();
     const paths = ["id-aaaaaa", "id-bbbbbb", "id-cccccc"].map((id) => {
-      const path = resolveBookmarkFilePath(folder, base, id, local);
+      const path = resolveBookmarkFilePath(folder, base, id, local, taken);
       local.set(id, path);
+      taken.add(toTakenPathKey(path));
       return path;
     });
     expect(paths).toEqual([

@@ -7,7 +7,7 @@ import {
   countDeletionResults,
   determineDeletionActions,
 } from "./deletion-handler";
-import { resolveBookmarkFilePath, sanitizeFileName } from "./filename-utils";
+import { resolveBookmarkFilePath, sanitizeFileName, toTakenPathKey } from "./filename-utils";
 import { shouldIncludeBookmark } from "./filter-utils";
 import {
   HoarderApiClient,
@@ -406,6 +406,7 @@ export default class HoarderPlugin extends Plugin {
 
       // Get existing local bookmark files for deletion detection
       const localBookmarkFiles = await this.getLocalBookmarkFiles();
+      const takenPaths = new Set(Array.from(localBookmarkFiles.values(), toTakenPathKey));
 
       // Fetch all bookmarks to distinguish between active, archived, and deleted
       const activeBookmarks = await this.fetchAllBookmarks(false); // Only active bookmarks
@@ -500,7 +501,8 @@ export default class HoarderPlugin extends Plugin {
             folderPath,
             sanitizeFileName(title, bookmark.createdAt),
             bookmark.id,
-            localBookmarkFiles
+            localBookmarkFiles,
+            takenPaths
           );
 
           // Get highlights and lists for this bookmark from pre-fetched maps
@@ -567,6 +569,7 @@ export default class HoarderPlugin extends Plugin {
             await this.app.vault.create(fileName, content);
             // Claim the name, so a later bookmark with the same title in this sync gets a suffix.
             localBookmarkFiles.set(bookmark.id, fileName);
+            takenPaths.add(toTakenPathKey(fileName));
             totalBookmarks++;
           }
         }
