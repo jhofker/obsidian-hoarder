@@ -704,7 +704,10 @@ export class HoarderSettingTab extends PluginSettingTab {
             .setValue(this.plugin.settings.archivedBookmarkAction)
             .onChange(async (value: string) => {
               this.plugin.settings.archivedBookmarkAction = value as
-                "delete" | "archive" | "tag" | "ignore";
+                | "delete"
+                | "archive"
+                | "tag"
+                | "ignore";
               await this.plugin.saveSettings();
               this.display(); // Refresh the display to show/hide conditional settings
             })

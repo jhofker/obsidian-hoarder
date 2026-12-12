@@ -515,8 +515,6 @@ export default class HoarderPlugin extends Plugin {
             // Check if we need to update the file
             const file = this.app.vault.getAbstractFileByPath(fileName);
             if (file instanceof TFile) {
-              const metadata = this.app.metadataCache.getFileCache(file)?.frontmatter;
-
               // Check if we should update existing files based on user setting
               if (!this.settings.updateExistingFiles) {
                 // User has disabled updates to existing files

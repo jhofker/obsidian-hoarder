@@ -67,7 +67,7 @@ export function parseFrontmatter(yaml: string): Record<string, unknown> {
     if (value === "|") {
       const blockLines: string[] = [];
       i++;
-      while (i < lines.length && /^  /.test(lines[i])) {
+      while (i < lines.length && lines[i].startsWith("  ")) {
         blockLines.push(lines[i].substring(2));
         i++;
       }

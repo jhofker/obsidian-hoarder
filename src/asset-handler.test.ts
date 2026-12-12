@@ -635,7 +635,7 @@ describe("processBookmarkAssets", () => {
 
       const result = await processBookmarkAssets(app, bookmark, "Doc", client, settings);
 
-      expect(result.frontmatter?.pdf_archive).toMatch(/^\"\[\[.*\.pdf\]\]\"$/);
+      expect(result.frontmatter?.pdf_archive).toMatch(/^"\[\[.*\.pdf\]\]"$/);
     });
 
     it("should include banner in frontmatter for image assets", async () => {
@@ -646,7 +646,7 @@ describe("processBookmarkAssets", () => {
 
       const result = await processBookmarkAssets(app, bookmark, "Article", client, settings);
 
-      expect(result.frontmatter?.banner).toMatch(/^\"\[\[.*\.jpg\]\]\"$/);
+      expect(result.frontmatter?.banner).toMatch(/^"\[\[.*\.jpg\]\]"$/);
     });
 
     it("should include full_page_archive in frontmatter", async () => {
@@ -663,7 +663,7 @@ describe("processBookmarkAssets", () => {
 
       const result = await processBookmarkAssets(app, bookmark, "Article", client, settings);
 
-      expect(result.frontmatter?.full_page_archive).toMatch(/^\"\[\[.*\.mhtml\]\]\"$/);
+      expect(result.frontmatter?.full_page_archive).toMatch(/^"\[\[.*\.mhtml\]\]"$/);
     });
   });
 
