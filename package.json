@@ -30,7 +30,7 @@
     "@types/node": "^25",
     "esbuild": "^0.28",
     "jest": "^30",
-    "obsidian": "^1.12",
+    "obsidian": "^1.16",
     "prettier": "^3",
     "prompt-sync": "^4",
     "tslib": "^2",
