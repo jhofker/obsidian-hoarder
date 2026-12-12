@@ -25,9 +25,9 @@
   "devDependencies": {
     "@swc/core": "^1",
     "@swc/jest": "^0.2",
-    "@trivago/prettier-plugin-sort-imports": "^6",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "@types/jest": "^30",
-    "@types/node": "^25",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28",
     "jest": "^30",
     "obsidian": "^1.16",
