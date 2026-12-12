@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "jest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "env": {
+    "node": true,
+    "es2021": true
+  },
+  "rules": {
+    // Sync work is deliberately sequential (vault writes, paginated API calls, rate limits).
+    "eslint/no-await-in-loop": "off",
+    // Obsidian's UI API is built on `new Setting(el)` / `new Notice(...)` for side effects.
+    "eslint/no-new": "off",
+    // Array#toSorted needs ES2023 lib; the code already sorts copies.
+    "unicorn/no-array-sort": "off",
+    // Asserting API JSON as T and dropdown strings as unions is the intended pattern here.
+    "typescript/no-unsafe-type-assertion": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/__mocks__/**"],
+      "rules": {
+        "typescript/no-extraneous-class": "off",
+        "eslint/no-useless-constructor": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        // assertParity() wraps expect().
+        "jest/expect-expect": ["error", { "assertFunctionNames": ["expect", "assertParity"] }]
+      }
+    }
+  ],
+  "ignorePatterns": ["dist", "node_modules"]
+}

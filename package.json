@@ -14,7 +14,7 @@
     "version": "node version.mjs",
     "install-plugin": "npm run build && mkdir -p \"${OBSIDIAN_VAULT:-$HOME/Documents/github/notes}/.obsidian/plugins/obsidian-hoarder\" && cp -r dist/* \"${OBSIDIAN_VAULT:-$HOME/Documents/github/notes}/.obsidian/plugins/obsidian-hoarder/\"",
     "format:check": "oxfmt --check src",
-    "lint": "oxlint src"
+    "lint": "oxlint --deny-warnings src"
   },
   "keywords": [
     "obsidian",
@@ -34,8 +34,8 @@
     "obsidian": "^1.16",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prompt-sync": "^4",
-    "tslib": "^2",
     "typescript": "7.0.2"
   },
   "dependencies": {

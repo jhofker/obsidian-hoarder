@@ -231,11 +231,12 @@ describe("sanitizeFileName", () => {
   });
 });
 
+const takenFrom = (local: Map<string, string>) =>
+  new Set(Array.from(local.values(), toTakenPathKey));
+
 describe("resolveBookmarkFilePath", () => {
   const folder = "Bookmarks";
   const base = "2024-01-15-Instagram";
-  const takenFrom = (local: Map<string, string>) =>
-    new Set(Array.from(local.values(), toTakenPathKey));
 
   it("uses the title-based name when it is free", () => {
     expect(resolveBookmarkFilePath(folder, base, "abc123xyz789", new Map(), new Set())).toBe(

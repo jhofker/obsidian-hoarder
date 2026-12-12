@@ -100,16 +100,16 @@ export class HoarderApiClient {
     endpoint: string,
     method: "GET" | "POST" | "PATCH" | "DELETE" = "GET",
     body?: Record<string, unknown>,
-    params?: Record<string, unknown>
+    params?: object
   ): Promise<T> {
     const url = new URL(`${this.baseUrl}${endpoint}`);
 
     if (params) {
-      Object.entries(params).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
+      for (const [key, value] of Object.entries(params)) {
+        if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
           url.searchParams.append(key, String(value));
         }
-      });
+      }
     }
 
     const headers: Record<string, string> = {

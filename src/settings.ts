@@ -122,6 +122,15 @@ class FolderSuggest extends AbstractInputSuggest<TFolder> {
   }
 }
 
+function addVarLine(parent: HTMLElement, codes: string[], suffix?: string): void {
+  const div = parent.createDiv();
+  for (const c of codes) {
+    div.createEl("code", { text: c });
+    div.appendText(" ");
+  }
+  if (suffix) div.appendText(suffix);
+}
+
 export class HoarderSettingTab extends PluginSettingTab {
   plugin: HoarderPlugin;
   syncButton: ButtonComponent | null = null;
@@ -409,15 +418,6 @@ export class HoarderSettingTab extends PluginSettingTab {
       const details = containerEl.createEl("details", { cls: "hoarder-template-reference" });
       details.createEl("summary", { text: "Available template variables" });
       const refContent = details.createDiv({ cls: "hoarder-template-ref-content" });
-
-      const addVarLine = (parent: HTMLElement, codes: string[], suffix?: string) => {
-        const div = parent.createDiv();
-        for (const c of codes) {
-          div.createEl("code", { text: c });
-          div.appendText(" ");
-        }
-        if (suffix) div.appendText(suffix);
-      };
 
       refContent.createEl("strong", { text: "Bookmark fields" });
       addVarLine(refContent, ["it.bookmark_id", "it.title", "it.url", "it.description"]);

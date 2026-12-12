@@ -330,9 +330,9 @@ describe("parseFrontmatter", () => {
   });
 });
 
-describe("contentHasChanged", () => {
-  const makeContent = (fm: string, body: string) => `---\n${fm}\n---\n${body}`;
+const makeContent = (fm: string, body: string) => `---\n${fm}\n---\n${body}`;
 
+describe("contentHasChanged", () => {
   it("should return false for identical content", () => {
     const content = makeContent("title: Test\nnote: hello", "\n# Test\n");
     expect(contentHasChanged(content, content)).toBe(false);
