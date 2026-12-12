@@ -1,11 +1,5 @@
 import { RangeSetBuilder } from "@codemirror/state";
-import {
-  Decoration,
-  DecorationSet,
-  EditorView,
-  ViewPlugin,
-  ViewUpdate,
-} from "@codemirror/view";
+import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate } from "@codemirror/view";
 
 // Eta template tag highlighting via CM6 decorations
 const etaOutputTag = Decoration.mark({ class: "hoarder-eta-output" });

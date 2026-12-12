@@ -561,7 +561,9 @@ describe("lists in template context", () => {
     const result = renderTemplate(DEFAULT_TEMPLATE, context);
     expect(result).toContain('- "Weird\\nName\\tHere"');
     // The rendered frontmatter must not contain an actual raw newline/tab inside the list item.
-    const listsLine = result.split("\n").find((line) => line.trim().startsWith("- ") && line.includes("Weird"));
+    const listsLine = result
+      .split("\n")
+      .find((line) => line.trim().startsWith("- ") && line.includes("Weird"));
     expect(listsLine).toBeDefined();
   });
 });

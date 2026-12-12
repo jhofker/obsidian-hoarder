@@ -196,7 +196,9 @@ describe("sanitizeAssetFileName", () => {
     });
 
     it("should strip periods to avoid fake extensions", () => {
-      expect(sanitizeAssetFileName("Keeper.sh-Calendar-Syncing,")).toBe("Keeper-sh-Calendar-Syncing");
+      expect(sanitizeAssetFileName("Keeper.sh-Calendar-Syncing,")).toBe(
+        "Keeper-sh-Calendar-Syncing"
+      );
     });
 
     it("should strip commas, semicolons, and other punctuation", () => {

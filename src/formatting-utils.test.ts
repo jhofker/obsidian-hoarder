@@ -1,4 +1,9 @@
-import { escapeMarkdownPath, escapeYaml, escapeYamlListItem, sanitizeHtml } from "./formatting-utils";
+import {
+  escapeMarkdownPath,
+  escapeYaml,
+  escapeYamlListItem,
+  sanitizeHtml,
+} from "./formatting-utils";
 
 describe("escapeYaml", () => {
   describe("null and empty handling", () => {
@@ -370,9 +375,7 @@ describe("sanitizeHtml", () => {
   });
 
   it("should remove event handler attributes", () => {
-    expect(sanitizeHtml('<img src="photo.jpg" onerror="alert(1)">')).toBe(
-      '<img src="photo.jpg">'
-    );
+    expect(sanitizeHtml('<img src="photo.jpg" onerror="alert(1)">')).toBe('<img src="photo.jpg">');
     expect(sanitizeHtml('<div onmouseover="steal()">text</div>')).toBe("<div>text</div>");
   });
 

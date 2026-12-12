@@ -72,8 +72,7 @@ describe("extractNotesSection", () => {
     });
 
     it("should handle multiple footer links", () => {
-      const content =
-        "## Notes\n\nMy note\n\n[Visit Link](url1)\n[View in Hoarder](url2)";
+      const content = "## Notes\n\nMy note\n\n[Visit Link](url1)\n[View in Hoarder](url2)";
       expect(extractNotesSection(content)).toBe("My note");
     });
 

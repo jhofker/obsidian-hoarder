@@ -1,4 +1,5 @@
 import { requestUrl } from "obsidian";
+
 import { HoarderApiClient, HoarderHighlight } from "./hoarder-client";
 
 const mockRequestUrl = requestUrl as jest.Mock;
