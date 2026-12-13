@@ -25,11 +25,14 @@
   "author": "Jordan Hofker <jhofker@gmail.com>",
   "license": "MIT",
   "devDependencies": {
+    "@codemirror/state": "^6",
+    "@codemirror/view": "^6",
     "@swc/core": "^1",
     "@swc/jest": "^0.2",
     "@types/jest": "^30",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28",
+    "eta": "^4.5.1",
     "jest": "^30",
     "obsidian": "^1.16",
     "oxfmt": "^0.82.0",
@@ -37,10 +40,5 @@
     "oxlint-tsgolint": "^7.0.2009",
     "prompt-sync": "^4",
     "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "@codemirror/state": "^6",
-    "@codemirror/view": "^6",
-    "eta": "^4.5.1"
   }
 }
