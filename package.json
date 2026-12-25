@@ -40,5 +40,9 @@
     "oxlint-tsgolint": "^7.0.2009",
     "prompt-sync": "^4",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.8"
   }
 }
